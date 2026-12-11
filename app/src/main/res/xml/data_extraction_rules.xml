@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Keystore ciphertext of brain_api_key and voice_api_key (shared prefs file jarvis_vault)
+     is excluded from cloud backup and from device-to-device transfer. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="jarvis_vault.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="jarvis_vault.xml" />
+    </device-transfer>
+</data-extraction-rules>

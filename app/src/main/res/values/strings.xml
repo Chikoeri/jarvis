@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="tile_label">Jarvis</string>
+    <string name="accessibility_label">Jarvis</string>
+    <string name="accessibility_description">Lets Jarvis read the screen of any app and tap, type, scroll and swipe for you while a task runs.</string>
+    <string name="session_channel">Voice session</string>
+    <string name="session_notification">Jarvis is listening</string>
+</resources>

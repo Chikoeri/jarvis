@@ -1,0 +1,1798 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jarvis/action_schema.json",
+  "title": "Jarvis action",
+  "description": "Exactly one action per model turn. 'action' names the action, 'params' carries its parameters as defined in $defs. 'final' marks an action that by itself completes the goal (single-step fast path). 'expect' states the screen change the action should cause.",
+  "type": "object",
+  "required": [
+    "action",
+    "params"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "open_app",
+        "open_url",
+        "open_profile",
+        "list_apps",
+        "back",
+        "home",
+        "recents",
+        "close_all_apps",
+        "open_notifications",
+        "open_quick_settings",
+        "read_screen",
+        "screenshot",
+        "tap_text",
+        "tap_xy",
+        "long_press_text",
+        "long_press_xy",
+        "scroll",
+        "swipe",
+        "type_text",
+        "press_key",
+        "submit",
+        "clear_text",
+        "wait",
+        "get_device_state",
+        "get_battery",
+        "set_setting",
+        "set_ringtone",
+        "toggle",
+        "set_alarm",
+        "set_timer",
+        "add_calendar_event",
+        "copy_to_clipboard",
+        "share_text",
+        "open_settings_page",
+        "call",
+        "send_sms",
+        "send_whatsapp",
+        "whatsapp_call",
+        "send_email",
+        "open_contact",
+        "media_control",
+        "record_audio",
+        "download_file",
+        "download_audio",
+        "install_apk",
+        "list_files",
+        "move_file",
+        "copy_file",
+        "rename_file",
+        "delete_file",
+        "create_folder",
+        "instagram_post",
+        "instagram_dm",
+        "x_search",
+        "x_post",
+        "ask_user",
+        "pause_for_user",
+        "speak",
+        "notify",
+        "finish",
+        "shell_root"
+      ]
+    },
+    "params": {
+      "type": "object"
+    },
+    "final": {
+      "type": "boolean",
+      "description": "True when this single action completes the whole goal"
+    },
+    "expect": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "The screen change this action should produce"
+    },
+    "thought": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "One short sentence of reasoning"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "action": {
+          "const": "open_app"
+        },
+        "params": {
+          "$ref": "#/$defs/open_app"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "open_url"
+        },
+        "params": {
+          "$ref": "#/$defs/open_url"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "open_profile"
+        },
+        "params": {
+          "$ref": "#/$defs/open_profile"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "list_apps"
+        },
+        "params": {
+          "$ref": "#/$defs/list_apps"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "back"
+        },
+        "params": {
+          "$ref": "#/$defs/back"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "home"
+        },
+        "params": {
+          "$ref": "#/$defs/home"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "recents"
+        },
+        "params": {
+          "$ref": "#/$defs/recents"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "close_all_apps"
+        },
+        "params": {
+          "$ref": "#/$defs/close_all_apps"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "open_notifications"
+        },
+        "params": {
+          "$ref": "#/$defs/open_notifications"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "open_quick_settings"
+        },
+        "params": {
+          "$ref": "#/$defs/open_quick_settings"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "read_screen"
+        },
+        "params": {
+          "$ref": "#/$defs/read_screen"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "screenshot"
+        },
+        "params": {
+          "$ref": "#/$defs/screenshot"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "tap_text"
+        },
+        "params": {
+          "$ref": "#/$defs/tap_text"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "tap_xy"
+        },
+        "params": {
+          "$ref": "#/$defs/tap_xy"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "long_press_text"
+        },
+        "params": {
+          "$ref": "#/$defs/long_press_text"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "long_press_xy"
+        },
+        "params": {
+          "$ref": "#/$defs/long_press_xy"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "scroll"
+        },
+        "params": {
+          "$ref": "#/$defs/scroll"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "swipe"
+        },
+        "params": {
+          "$ref": "#/$defs/swipe"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "type_text"
+        },
+        "params": {
+          "$ref": "#/$defs/type_text"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "press_key"
+        },
+        "params": {
+          "$ref": "#/$defs/press_key"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "submit"
+        },
+        "params": {
+          "$ref": "#/$defs/submit"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "clear_text"
+        },
+        "params": {
+          "$ref": "#/$defs/clear_text"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "params": {
+          "$ref": "#/$defs/wait"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "get_device_state"
+        },
+        "params": {
+          "$ref": "#/$defs/get_device_state"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "get_battery"
+        },
+        "params": {
+          "$ref": "#/$defs/get_battery"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "set_setting"
+        },
+        "params": {
+          "$ref": "#/$defs/set_setting"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "set_ringtone"
+        },
+        "params": {
+          "$ref": "#/$defs/set_ringtone"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "toggle"
+        },
+        "params": {
+          "$ref": "#/$defs/toggle"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "set_alarm"
+        },
+        "params": {
+          "$ref": "#/$defs/set_alarm"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "set_timer"
+        },
+        "params": {
+          "$ref": "#/$defs/set_timer"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "add_calendar_event"
+        },
+        "params": {
+          "$ref": "#/$defs/add_calendar_event"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "copy_to_clipboard"
+        },
+        "params": {
+          "$ref": "#/$defs/copy_to_clipboard"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "share_text"
+        },
+        "params": {
+          "$ref": "#/$defs/share_text"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "open_settings_page"
+        },
+        "params": {
+          "$ref": "#/$defs/open_settings_page"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "call"
+        },
+        "params": {
+          "$ref": "#/$defs/call"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "send_sms"
+        },
+        "params": {
+          "$ref": "#/$defs/send_sms"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "send_whatsapp"
+        },
+        "params": {
+          "$ref": "#/$defs/send_whatsapp"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "whatsapp_call"
+        },
+        "params": {
+          "$ref": "#/$defs/whatsapp_call"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "send_email"
+        },
+        "params": {
+          "$ref": "#/$defs/send_email"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "open_contact"
+        },
+        "params": {
+          "$ref": "#/$defs/open_contact"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "media_control"
+        },
+        "params": {
+          "$ref": "#/$defs/media_control"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "record_audio"
+        },
+        "params": {
+          "$ref": "#/$defs/record_audio"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "download_file"
+        },
+        "params": {
+          "$ref": "#/$defs/download_file"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "download_audio"
+        },
+        "params": {
+          "$ref": "#/$defs/download_audio"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "install_apk"
+        },
+        "params": {
+          "$ref": "#/$defs/install_apk"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "list_files"
+        },
+        "params": {
+          "$ref": "#/$defs/list_files"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "move_file"
+        },
+        "params": {
+          "$ref": "#/$defs/move_file"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "copy_file"
+        },
+        "params": {
+          "$ref": "#/$defs/copy_file"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "rename_file"
+        },
+        "params": {
+          "$ref": "#/$defs/rename_file"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "delete_file"
+        },
+        "params": {
+          "$ref": "#/$defs/delete_file"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "create_folder"
+        },
+        "params": {
+          "$ref": "#/$defs/create_folder"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "instagram_post"
+        },
+        "params": {
+          "$ref": "#/$defs/instagram_post"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "instagram_dm"
+        },
+        "params": {
+          "$ref": "#/$defs/instagram_dm"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "x_search"
+        },
+        "params": {
+          "$ref": "#/$defs/x_search"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "x_post"
+        },
+        "params": {
+          "$ref": "#/$defs/x_post"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "ask_user"
+        },
+        "params": {
+          "$ref": "#/$defs/ask_user"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "pause_for_user"
+        },
+        "params": {
+          "$ref": "#/$defs/pause_for_user"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "speak"
+        },
+        "params": {
+          "$ref": "#/$defs/speak"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "notify"
+        },
+        "params": {
+          "$ref": "#/$defs/notify"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "finish"
+        },
+        "params": {
+          "$ref": "#/$defs/finish"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "shell_root"
+        },
+        "params": {
+          "$ref": "#/$defs/shell_root"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "open_app": {
+      "description": "Launch an installed app. 'app' is a package name (preferred, e.g. com.android.settings) or the app's launcher label. The phone's own Settings is com.android.settings.",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "description": "Package name or launcher label",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "app"
+      ],
+      "additionalProperties": false
+    },
+    "open_url": {
+      "description": "Open a web address in the default browser (Chrome).",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Absolute URL, http or https",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "open_profile": {
+      "description": "Open a user's profile page on a social platform.",
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": [
+            "instagram",
+            "x",
+            "telegram",
+            "whatsapp",
+            "youtube",
+            "tiktok",
+            "linkedin",
+            "facebook",
+            "github"
+          ]
+        },
+        "username": {
+          "type": "string",
+          "description": "Handle without @, or phone digits for whatsapp",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "platform",
+        "username"
+      ],
+      "additionalProperties": false
+    },
+    "list_apps": {
+      "description": "List launchable installed apps with label and package.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "back": {
+      "description": "Press the system Back button.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "home": {
+      "description": "Go to the home screen.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "recents": {
+      "description": "Open the recent apps screen.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "close_all_apps": {
+      "description": "Close every app in recents and verify the list is empty.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "open_notifications": {
+      "description": "Pull down the notification shade.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "open_quick_settings": {
+      "description": "Open the quick settings panel.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "read_screen": {
+      "description": "Return a fresh observation of the current screen (interface tree, flags, screenshot).",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "screenshot": {
+      "description": "Capture a screenshot of the current screen for visual inspection.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "tap_text": {
+      "description": "Tap the element whose text, content description or hint matches. The smallest clickable ancestor of the match is tapped.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "type": "integer",
+          "description": "Which match to use when several match, 0-based",
+          "minimum": 0
+        },
+        "exact": {
+          "type": "boolean",
+          "description": "Require an exact (case-insensitive) match"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "tap_xy": {
+      "description": "Tap screen coordinates in pixels.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "long_press_text": {
+      "description": "Long-press the element matching text, content description or hint.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "long_press_xy": {
+      "description": "Long-press screen coordinates in pixels.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "scroll": {
+      "description": "Scroll a scrollable container. The gesture distance is computed from the container bounds.",
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ],
+          "description": "Direction the content moves toward the user: down reveals content below"
+        },
+        "target_text": {
+          "type": "string",
+          "description": "Text inside the container to scroll; omit for the largest scrollable container"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Fraction of the container to scroll, 0.1 to 1.0",
+          "minimum": 0.1,
+          "maximum": 1.0
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "additionalProperties": false
+    },
+    "swipe": {
+      "description": "Swipe from one point to another in pixels.",
+      "type": "object",
+      "properties": {
+        "x1": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y1": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "x2": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y2": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "additionalProperties": false
+    },
+    "type_text": {
+      "description": "Type text into the focused editable field. If no field is focused, the field matching 'field' (or the first editable field) is tapped first.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string",
+          "description": "Text, hint or description of the field to focus first"
+        },
+        "append": {
+          "type": "boolean",
+          "description": "Append to existing text instead of replacing it"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "press_key": {
+      "description": "Press a hardware or keyboard key.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": [
+            "enter",
+            "back",
+            "home",
+            "recents",
+            "tab",
+            "delete",
+            "space",
+            "escape",
+            "search",
+            "menu",
+            "volume_up",
+            "volume_down",
+            "volume_mute",
+            "power",
+            "camera",
+            "dpad_up",
+            "dpad_down",
+            "dpad_left",
+            "dpad_right",
+            "media_play_pause"
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "submit": {
+      "description": "Submit the focused field (keyboard Enter / IME action).",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "clear_text": {
+      "description": "Clear the focused editable field, or the field matching 'field'.",
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "wait": {
+      "description": "Wait for the screen to settle.",
+      "type": "object",
+      "properties": {
+        "ms": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 30000
+        }
+      },
+      "required": [
+        "ms"
+      ],
+      "additionalProperties": false
+    },
+    "get_device_state": {
+      "description": "Return battery, charging, network, Wi-Fi, Bluetooth, volume, ringer mode, brightness, foreground app and root availability.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "get_battery": {
+      "description": "Return battery level, charging state and temperature.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "set_setting": {
+      "description": "Write an Android settings value through root (settings put).",
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "enum": [
+            "system",
+            "secure",
+            "global"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "key",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "set_ringtone": {
+      "description": "Set an audio file as the default ringtone, notification or alarm sound.",
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "Absolute path of the audio file",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ringtone",
+            "notification",
+            "alarm"
+          ]
+        }
+      },
+      "required": [
+        "file_path",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "toggle": {
+      "description": "Turn a device feature on or off.",
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "enum": [
+            "wifi",
+            "bluetooth",
+            "mobile_data",
+            "airplane_mode",
+            "flashlight",
+            "location",
+            "do_not_disturb",
+            "auto_rotate",
+            "nfc",
+            "battery_saver"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "set_alarm": {
+      "description": "Create an alarm in the Clock app.",
+      "type": "object",
+      "properties": {
+        "hour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 59
+        },
+        "label": {
+          "type": "string"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "description": "1=Sunday ... 7=Saturday",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "description": "Repeat days"
+        }
+      },
+      "required": [
+        "hour",
+        "minute"
+      ],
+      "additionalProperties": false
+    },
+    "set_timer": {
+      "description": "Start a countdown timer in the Clock app.",
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seconds"
+      ],
+      "additionalProperties": false
+    },
+    "add_calendar_event": {
+      "description": "Insert an event into the phone's primary calendar.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "string",
+          "description": "Local date-time, ISO-8601, e.g. 2026-12-24T18:30",
+          "minLength": 10
+        },
+        "end": {
+          "type": "string",
+          "description": "Local date-time, ISO-8601"
+        },
+        "location": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "all_day": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "copy_to_clipboard": {
+      "description": "Put text on the clipboard.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "share_text": {
+      "description": "Share text through the Android share sheet, optionally straight to one app package.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "open_settings_page": {
+      "description": "Open a specific page of the phone's Settings app.",
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "string",
+          "enum": [
+            "main",
+            "wifi",
+            "bluetooth",
+            "display",
+            "sound",
+            "battery",
+            "apps",
+            "app_details",
+            "location",
+            "security",
+            "accessibility",
+            "notifications",
+            "date_time",
+            "language",
+            "developer",
+            "storage",
+            "about",
+            "data_usage",
+            "nfc",
+            "airplane_mode",
+            "default_apps",
+            "overlay"
+          ]
+        },
+        "package": {
+          "type": "string",
+          "description": "Package for app_details"
+        }
+      },
+      "required": [
+        "page"
+      ],
+      "additionalProperties": false
+    },
+    "call": {
+      "description": "Place a phone call to a number or a saved contact.",
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "contact": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "send_sms": {
+      "description": "Send an SMS to a number or a saved contact.",
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "contact": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "send_whatsapp": {
+      "description": "Send a WhatsApp message to a phone number (international format, digits only).",
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "minLength": 5
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "phone",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "whatsapp_call": {
+      "description": "Start a WhatsApp voice or video call to a phone number.",
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "minLength": 5
+        },
+        "video": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "phone"
+      ],
+      "additionalProperties": false
+    },
+    "send_email": {
+      "description": "Compose and send an email from the phone's mail app.",
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "minLength": 3
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "cc": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "open_contact": {
+      "description": "Open a saved contact's card by name.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "media_control": {
+      "description": "Control media playback or volume.",
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": [
+            "play",
+            "pause",
+            "play_pause",
+            "next",
+            "previous",
+            "stop",
+            "volume_up",
+            "volume_down",
+            "mute",
+            "unmute"
+          ]
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    "record_audio": {
+      "description": "Record audio from the session microphone pipeline into a WAV file under Music/Jarvis.",
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "file_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seconds"
+      ],
+      "additionalProperties": false
+    },
+    "download_file": {
+      "description": "Download a file to the Download folder.",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "download_audio": {
+      "description": "Download an audio file to the Music folder.",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "install_apk": {
+      "description": "Install an APK file through root (pm install).",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "list_files": {
+      "description": "List a directory (root, any path).",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "move_file": {
+      "description": "Move a file or folder.",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    },
+    "copy_file": {
+      "description": "Copy a file or folder.",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    },
+    "rename_file": {
+      "description": "Rename a file or folder in place.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "new_name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path",
+        "new_name"
+      ],
+      "additionalProperties": false
+    },
+    "delete_file": {
+      "description": "Delete a file or folder permanently. Requires one spoken confirmation from the owner.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "create_folder": {
+      "description": "Create a folder (and parents).",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "instagram_post": {
+      "description": "Start an Instagram post with an image file; the caption is placed on the clipboard for the caption field.",
+      "type": "object",
+      "properties": {
+        "image_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caption": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_path"
+      ],
+      "additionalProperties": false
+    },
+    "instagram_dm": {
+      "description": "Send an Instagram direct message to a username.",
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "username",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "x_search": {
+      "description": "Search on X.",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "x_post": {
+      "description": "Publish a post on X.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "ask_user": {
+      "description": "Ask the owner a question out loud and stop until they answer.",
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "additionalProperties": false
+    },
+    "pause_for_user": {
+      "description": "Hand the phone to the owner: OTP entry, payment confirmation, CAPTCHA, a banking security screen or any surface that resists automation.",
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "enum": [
+            "otp",
+            "payment",
+            "captcha",
+            "security_screen",
+            "other"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "reason",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "speak": {
+      "description": "Say something to the owner out loud without stopping the task.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "notify": {
+      "description": "Post a notification on the phone.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "finish": {
+      "description": "Declare the goal complete (only when it is verifiably met) and say the result.",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "end_session": {
+          "type": "boolean",
+          "description": "True when the owner said goodbye and the voice session should end"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "shell_root": {
+      "description": "Run an arbitrary shell command as root (su -c) and return stdout, stderr and exit code.",
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 600000
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
